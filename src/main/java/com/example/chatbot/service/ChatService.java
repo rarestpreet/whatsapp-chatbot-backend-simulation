@@ -9,17 +9,15 @@ import com.example.chatbot.mapper.ChatMessageMapper;
 import com.example.chatbot.repository.ChatMessageRepository;
 import com.example.chatbot.repository.ReplyRuleRepository;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ChatService {
-
-    private static final Logger logger = LoggerFactory.getLogger(ChatService.class);
 
     private final ChatMessageRepository chatMessageRepository;
     private final ReplyRuleRepository replyRuleRepository;
@@ -28,6 +26,8 @@ public class ChatService {
         String incomingMessage = request == null ? null : request.getMessage();
         String normalized = normalize(incomingMessage);
         String reply = generateReply(normalized);
+
+        log.info("Incoming message: {}", incomingMessage);
 
         ChatMessage chatMessage = ChatMessageMapper.toEntity(request, reply);
         chatMessageRepository.save(chatMessage);
